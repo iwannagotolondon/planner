@@ -774,3 +774,21 @@ button:active {
   color: var(--text-muted);
   padding: 8px;
 }
+
+/* ===== Silkブラウザのタッチスクロールを確実に有効化 ===== */
+html {
+  overflow-y: scroll !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+body {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  touch-action: pan-y;
+}
+
+.app-container {
+  overflow: visible !important;
+  padding-bottom: 24px !important;
+}
