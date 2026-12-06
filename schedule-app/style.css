@@ -1,56 +1,94 @@
 :root {
   --bg-color: #efeee9;
+  --dot-color: #d6d4cc;
   --card-bg: #ffffff;
-  --ikea-blue: #0058a3;
-  --ikea-blue-dark: #00427a;
-  --ikea-yellow: #ffda1a;
+  --sub-box-bg: #f7f6f2;
   --text-main: #181818;
-  --text-muted: #5c5c5c;
+  --text-sub: #525252;
+  --text-muted: #6b7280;
   --border-dark: #181818;
-  --border-light: #d6d4ce;
+  --border-light: #e2e1dc;
+  --ikea-blue: #0058a3;
+  --ikea-blue-tint: #eaf3fb;
+  --ikea-yellow: #ffda1a;
+  --ikea-yellow-tint: #fffbe2;
+  --urgent-red: #d11a2a;
+  --urgent-red-bg: #fff2f3;
+  --profit-green: #15803d;
+  --profit-green-bg: #dcfce7;
+  --done-gray: #8a8a8a;
   --shadow-color: #181818;
-  --danger-red: #d93025;
-  --warn-amber: #e37400;
-  --ok-green: #1e8e3e;
 }
 
-* {
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #121417;
+    --dot-color: #252930;
+    --card-bg: #1c1f24;
+    --sub-box-bg: #252930;
+    --text-main: #f3f4f6;
+    --text-sub: #a1a1aa;
+    --text-muted: #9ca3af;
+    --border-dark: #3f444e;
+    --border-light: #2e323b;
+    --ikea-blue: #1d70b8;
+    --ikea-blue-tint: #1e2d3d;
+    --ikea-yellow: #facc15;
+    --ikea-yellow-tint: #2d2916;
+    --urgent-red: #f87171;
+    --urgent-red-bg: #351c1e;
+    --profit-green: #4ade80;
+    --profit-green-bg: #143322;
+    --done-gray: #6b7280;
+    --shadow-color: #090a0c;
+  }
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html, body {
+html,
+body {
   width: 100%;
   min-height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
   background-color: var(--bg-color);
+  background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
   color: var(--text-main);
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Noto Sans JP", sans-serif;
-  line-height: 1.35;
-  overflow-x: hidden;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+  overflow-x: clip;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   -webkit-font-smoothing: antialiased;
 }
 
 .app-container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 6px 12px 8px;
+  padding: 10px 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
 }
 
-/* ===== ヘッダー ===== */
+/* ヘッダー */
 .app-header {
-  background: var(--card-bg);
-  border: 2px solid var(--border-dark);
-  border-radius: 6px;
-  padding: 5px 12px;
-  box-shadow: 2px 2px 0 var(--shadow-color);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background-color: var(--ikea-blue);
+  padding: 8px 14px;
+  border: 2px solid var(--border-dark);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0px var(--shadow-color);
+  gap: 10px;
 }
 
 .brand-area {
@@ -60,219 +98,185 @@ html, body {
 }
 
 .ikea-oval-badge {
-  background: var(--ikea-blue);
-  color: var(--ikea-yellow);
-  font-weight: 900;
-  font-size: 0.78rem;
-  letter-spacing: 1.2px;
-  padding: 3px 11px;
+  background-color: var(--ikea-yellow);
+  color: #0058a3;
+  font-weight: 800;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  padding: 2px 11px;
   border-radius: 999px;
-  border: 2px solid var(--border-dark);
+  border: 2px solid #181818;
 }
 
 .app-header h1 {
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: 0.3px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #ffffff;
 }
 
 .header-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .header-clock {
-  font-size: 0.95rem;
-  font-weight: 800;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  background: #f5f4f0;
-  padding: 3px 10px;
+  padding: 2px 10px;
+  background: rgba(0, 0, 0, 0.22);
   border-radius: 4px;
-  border: 1.5px solid var(--border-dark);
 }
 
 .header-actions {
   display: flex;
+  align-items: center;
   gap: 8px;
 }
 
-/* ===== ボタン共通 ===== */
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border-radius: 4px;
-  font-weight: 700;
-  transition: transform 0.08s ease;
-}
-
-button:active {
-  transform: translate(1px, 1px);
-}
-
-.primary-btn {
-  background: var(--ikea-blue);
-  color: #ffffff;
-  border: 2px solid var(--border-dark);
-  padding: 4px 11px;
-  font-size: 0.8rem;
-  box-shadow: 2px 2px 0 var(--shadow-color);
-}
-
-.primary-btn:hover {
-  background: var(--ikea-blue-dark);
-}
-
-.secondary-btn {
-  background: #ffffff;
-  color: var(--text-main);
-  border: 2px solid var(--border-dark);
-  padding: 4px 10px;
-  font-size: 0.78rem;
-}
-
-.secondary-btn.active {
-  background: var(--ikea-yellow);
-}
-
-.mini-refresh-btn {
-  background: #f5f4f0;
-  color: var(--text-main);
-  border: 1.5px solid var(--border-dark);
-  padding: 1px 7px;
-  font-size: 0.7rem;
-}
-
-.icon-btn {
-  background: transparent;
-  border: none;
-  font-size: 1.1rem;
-  color: var(--text-main);
-  padding: 2px 6px;
-}
-
-/* ===== カード共通 ===== */
 .card {
   background: var(--card-bg);
   border: 2px solid var(--border-dark);
   border-radius: 6px;
-  padding: 7px 10px;
-  box-shadow: 2px 2px 0 var(--shadow-color);
+  padding: 10px 12px;
+  box-shadow: 3px 3px 0px var(--shadow-color);
 }
 
 .section-tag {
   display: inline-block;
-  background: var(--ikea-yellow);
-  color: var(--text-main);
-  font-size: 0.65rem;
-  font-weight: 900;
-  letter-spacing: 0.8px;
-  padding: 1px 6px;
-  border: 1.5px solid var(--border-dark);
+  background: #181818;
+  color: var(--ikea-yellow);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
   border-radius: 3px;
+  margin-bottom: 5px;
 }
 
-/* ===== 上部ダッシュボード（3列） ===== */
+/* 上部ダッシュボード（電車 ＋ 株価 ＋ 天気） */
 .dashboard-grid {
   display: grid;
   grid-template-columns: 1fr 1.05fr 1.65fr;
-  gap: 6px;
+  gap: 10px;
 }
 
-/* --- 電車カード --- */
-.train-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 4px;
-}
-
+/* 電車カウントダウン */
 .train-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 6px;
 }
 
 .dia-badge {
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 700;
+  background: var(--ikea-blue-tint);
+  color: var(--ikea-blue);
+  border: 1.5px solid var(--ikea-blue);
   padding: 1px 6px;
   border-radius: 3px;
-  background: #e8f0fe;
-  color: var(--ikea-blue);
-  border: 1px solid var(--ikea-blue);
 }
 
 .train-route {
-  font-size: 0.85rem;
-  font-weight: 800;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 6px;
 }
 
 .walk-note {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--text-sub);
 }
 
 .train-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
+  margin-bottom: 6px;
 }
 
 .train-slot {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 4px 8px;
   border-radius: 4px;
+  padding: 5px 9px;
+  gap: 6px;
+}
+
+.train-slot.primary-train {
+  background: var(--ikea-yellow);
+  color: #181818;
+  border: 1.5px solid #181818;
+}
+
+.train-slot.primary-train.hurry {
+  background: var(--urgent-red);
+  color: #ffffff;
+}
+
+.train-slot.secondary-train {
+  background: var(--sub-box-bg);
+  color: var(--text-main);
   border: 1.5px solid var(--border-dark);
-}
-
-.primary-train {
-  background: #fffbeb;
-}
-
-.secondary-train {
-  background: #f8f8f6;
 }
 
 .train-slot-left {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 6px;
 }
 
 .train-order {
-  font-size: 0.68rem;
-  font-weight: 800;
-  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.primary-train.hurry .train-order {
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .train-dep {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.secondary-train .train-dep {
+  font-size: 0.84rem;
 }
 
 .train-cd {
-  font-size: 1.02rem;
-  font-weight: 900;
-  color: var(--ikea-blue);
+  font-size: 0.92rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
+}
+
+.secondary-train .train-cd {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ikea-blue);
 }
 
 .following-trains {
   font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: var(--text-sub);
 }
 
-/* --- 株価カード --- */
+/* 保有株カード */
 .stock-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 3px;
 }
 
 .stock-card-top {
@@ -281,32 +285,56 @@ button:active {
   align-items: center;
 }
 
+.mini-refresh-btn {
+  background: var(--sub-box-bg);
+  border: 1.5px solid var(--border-dark);
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  cursor: pointer;
+  color: var(--text-main);
+}
+
+.mini-refresh-btn:hover {
+  background: var(--ikea-yellow);
+  color: #181818;
+}
+
 .stock-name-row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  margin-bottom: 5px;
+  gap: 4px;
 }
 
 .stock-name {
-  font-size: 0.85rem;
-  font-weight: 800;
+  font-size: 0.88rem;
+  font-weight: 700;
 }
 
 .stock-name small {
-  font-size: 0.72rem;
-  color: var(--text-muted);
+  font-size: 0.74rem;
+  color: var(--text-sub);
 }
 
 .stock-qty {
   font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--text-muted);
+  color: var(--text-sub);
+  font-weight: 600;
 }
 
 .stock-price-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background: var(--sub-box-bg);
+  border: 1.5px solid var(--border-light);
+  border-radius: 4px;
+  padding: 6px 9px;
+  margin-bottom: 6px;
+  gap: 6px;
 }
 
 .stock-current {
@@ -316,110 +344,137 @@ button:active {
 
 .stock-label {
   font-size: 0.65rem;
-  color: var(--text-muted);
-  font-weight: 700;
+  color: var(--text-sub);
+  font-weight: 600;
 }
 
 .stock-price-val {
-  font-size: 1.05rem;
-  font-weight: 900;
+  font-size: 1.08rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .stock-pl-badge {
-  padding: 2px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 3px 8px;
   border-radius: 4px;
-  font-size: 0.78rem;
   font-weight: 800;
-  border: 1.5px solid var(--border-dark);
-  text-align: right;
   font-variant-numeric: tabular-nums;
+  border: 1.5px solid var(--border-dark);
 }
 
 .stock-pl-badge.plus {
-  background: #e6f4ea;
-  color: var(--ok-green);
+  background: var(--profit-green-bg);
+  color: var(--profit-green);
+  border-color: var(--profit-green);
 }
 
 .stock-pl-badge.minus {
-  background: #fce8e6;
-  color: var(--danger-red);
+  background: var(--urgent-red-bg);
+  color: var(--urgent-red);
+  border-color: var(--urgent-red);
 }
 
 .stock-pl-badge.neutral {
-  background: #f5f4f0;
+  background: var(--card-bg);
   color: var(--text-main);
 }
 
+#stock-pl-yen {
+  font-size: 0.86rem;
+}
+
+#stock-pl-pct {
+  font-size: 0.7rem;
+}
+
+/* 縦軸・横軸付きチャート */
 .stock-chart-wrap {
   display: flex;
   align-items: stretch;
   gap: 4px;
-  height: 36px;
+  width: 100%;
+  height: 48px;
+  background: var(--sub-box-bg);
+  border: 1.5px solid var(--border-light);
+  border-radius: 4px;
+  padding: 2px 5px 2px;
+  margin-bottom: 5px;
 }
 
 .chart-y-axis {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  font-size: 0.6rem;
-  font-weight: 700;
+  font-size: 9px;
+  line-height: 1;
   color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
+  text-align: right;
+  min-width: 28px;
 }
 
 .chart-plot-area {
   flex: 1;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 #stock-sparkline {
   width: 100%;
-  height: 26px;
-  background: #faf9f6;
-  border: 1px solid var(--border-light);
-  border-radius: 3px;
+  flex: 1;
+  display: block;
+  border-left: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .chart-x-axis {
   display: flex;
   justify-content: space-between;
-  font-size: 0.58rem;
+  font-size: 9px;
+  line-height: 1;
   color: var(--text-muted);
-  font-weight: 700;
+  padding-top: 1px;
 }
 
 .stock-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.7rem;
-  color: var(--text-muted);
+  font-size: 0.74rem;
+  color: var(--text-sub);
+  padding-top: 3px;
+  border-top: 1px solid var(--border-light);
 }
 
 .stock-footer strong {
   color: var(--text-main);
+  font-size: 0.82rem;
 }
 
-/* --- 天気カード --- */
+.stock-status {
+  font-size: 0.68rem;
+}
+
+/* 天気カード */
 .weather-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 4px;
 }
 
 .weather-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 6px;
 }
 
 .weather-status {
-  font-size: 0.68rem;
-  color: var(--text-muted);
-  font-weight: 700;
+  font-size: 0.7rem;
+  color: var(--text-sub);
 }
 
 .weather-grid {
@@ -427,199 +482,281 @@ button:active {
   grid-template-columns: repeat(8, 1fr);
   gap: 4px;
   flex: 1;
+  align-items: stretch;
+}
+
+.weather-loading {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  padding: 12px 0;
 }
 
 .weather-slot {
-  background: #f8f8f6;
+  background: var(--sub-box-bg);
   border: 1.5px solid var(--border-light);
   border-radius: 4px;
-  padding: 4px 2px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
+  padding: 5px 2px;
   text-align: center;
-}
-
-.weather-time {
-  font-size: 0.68rem;
-  font-weight: 800;
-}
-
-.weather-desc {
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--ikea-blue);
-}
-
-.weather-temp {
-  font-size: 0.82rem;
-  font-weight: 900;
-}
-
-.weather-sub {
-  font-size: 0.6rem;
-  color: var(--text-muted);
-  line-height: 1.15;
-}
-
-/* ===== 中段：課題リスト ===== */
-.tasks-section {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  justify-content: space-between;
 }
 
+.weather-slot.current-hour {
+  background: var(--ikea-yellow-tint);
+  border: 2px solid var(--ikea-blue);
+}
+
+.w-hour {
+  font-weight: 700;
+  font-size: 0.7rem;
+  margin-bottom: 1px;
+  white-space: nowrap;
+}
+
+.w-temp {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ikea-blue);
+  margin-bottom: 3px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.w-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.64rem;
+  color: var(--text-sub);
+  line-height: 1.25;
+}
+
+.w-metrics span strong {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+/* 中部メイングリッド */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* ボタン類 */
+.primary-btn {
+  background: var(--ikea-yellow);
+  color: #181818;
+  border: 2px solid #181818;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0px #181818;
+}
+
+.primary-btn:hover {
+  background: #ffe44d;
+}
+
+.secondary-btn {
+  background: var(--card-bg);
+  color: var(--text-main);
+  border: 2px solid var(--border-dark);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.secondary-btn.active {
+  background: var(--ikea-yellow);
+  color: #181818;
+  border-color: #181818;
+}
+
+.icon-btn {
+  background: var(--card-bg);
+  border: 2px solid var(--border-dark);
+  border-radius: 4px;
+  padding: 3px 9px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text-main);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 課題リスト */
 .tasks-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--border-light);
+  gap: 8px;
 }
 
 .tasks-header h2 {
-  font-size: 0.9rem;
-  font-weight: 800;
+  font-size: 0.94rem;
+  font-weight: 700;
 }
 
 .toggle-completed {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-sub);
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.74rem;
-  font-weight: 700;
   cursor: pointer;
 }
 
 .tasks-list {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 5px;
-  max-height: 112px;
+  gap: 8px;
+  max-height: 150px;
   overflow-y: auto;
-  padding-right: 2px;
+}
+
+.empty-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-sub);
+  padding: 12px 0;
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 
 .task-item {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
-  padding: 5px 8px;
-  background: #faf9f6;
+  padding: 8px 10px;
   border: 1.5px solid var(--border-dark);
-  border-radius: 4px;
+  border-left: 7px solid var(--ikea-blue);
+  border-radius: 5px;
+  background: var(--card-bg);
+}
+
+.task-item.warning {
+  border-left-color: var(--ikea-yellow);
+  background-color: var(--ikea-yellow-tint);
+}
+
+.task-item.urgent {
+  border-color: var(--urgent-red);
+  border-left-width: 7px;
+  background-color: var(--urgent-red-bg);
 }
 
 .task-item.completed {
   opacity: 0.55;
-  background: #f0efeb;
-}
-
-.task-left {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
+  border-color: var(--border-light);
+  border-left-color: var(--done-gray);
 }
 
 .task-checkbox {
-  width: 15px;
-  height: 15px;
-  accent-color: var(--ikea-blue);
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
   cursor: pointer;
-  flex-shrink: 0;
+  accent-color: var(--ikea-blue);
 }
 
-.task-info {
+.task-body {
+  flex: 1;
   min-width: 0;
 }
 
-.task-subject {
-  display: inline-block;
-  font-size: 0.65rem;
-  font-weight: 800;
+.task-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.subject-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
   background: var(--ikea-blue);
-  color: #fff;
-  padding: 0 5px;
+  color: #ffffff;
+  padding: 1px 7px;
   border-radius: 3px;
-  margin-right: 4px;
+}
+
+.countdown-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--ikea-yellow);
+  color: #181818;
+  padding: 1px 7px;
+  border: 1px solid #181818;
+  border-radius: 3px;
+}
+
+.task-item.urgent .countdown-badge {
+  background: var(--urgent-red);
+  color: #ffffff;
 }
 
 .task-title {
-  font-size: 0.8rem;
-  font-weight: 800;
-}
-
-.task-memo {
-  font-size: 0.68rem;
-  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 2px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.task-right {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: var(--done-gray);
 }
 
-.task-deadline-box {
-  text-align: right;
+.task-meta {
+  font-size: 0.72rem;
+  color: var(--text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.task-remaining {
-  font-size: 0.75rem;
-  font-weight: 900;
-}
-
-.task-remaining.urgent {
-  color: var(--danger-red);
-}
-
-.task-remaining.soon {
-  color: var(--warn-amber);
-}
-
-.task-remaining.normal {
-  color: var(--ikea-blue);
-}
-
-.task-date {
-  font-size: 0.64rem;
-  color: var(--text-muted);
-  font-weight: 700;
-}
-
-.delete-task-btn {
-  background: transparent;
+.delete-btn {
+  background: var(--card-bg);
   border: 1px solid var(--border-light);
-  color: var(--text-muted);
-  font-size: 0.68rem;
-  padding: 2px 5px;
+  border-radius: 4px;
+  color: var(--text-sub);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 6px;
 }
 
-.empty-tasks {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 12px;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  font-weight: 700;
+.delete-btn:hover {
+  border-color: var(--urgent-red);
+  color: var(--urgent-red);
 }
 
-/* ===== 下段：サッカー 7クラブ ===== */
-.football-section {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
+/* 下部フットボール（推しクラブ順位＆次戦） */
 .football-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--border-light);
+  gap: 8px;
 }
 
 .football-title-group {
@@ -628,10 +765,14 @@ button:active {
   gap: 8px;
 }
 
+.football-title-group .section-tag {
+  margin-bottom: 0;
+}
+
 .football-title-group h2 {
-  font-size: 0.85rem;
-  font-weight: 900;
-  letter-spacing: 0.4px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
 }
 
 .football-actions {
@@ -641,168 +782,180 @@ button:active {
 }
 
 .football-status {
-  font-size: 0.68rem;
-  color: var(--text-muted);
-  font-weight: 700;
+  font-size: 0.7rem;
+  color: var(--text-sub);
 }
 
 .football-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 5px;
+  gap: 6px;
 }
 
 .club-card {
-  background: #f8f8f6;
+  background: var(--sub-box-bg);
   border: 1.5px solid var(--border-dark);
-  border-radius: 4px;
-  padding: 4px 6px;
+  border-radius: 5px;
+  padding: 7px 7px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
 }
 
-.club-top {
+.club-top-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 3px;
+}
+
+.club-id-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .club-code {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 900;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.club-rank {
-  font-size: 0.72rem;
-  font-weight: 900;
-  background: var(--ikea-yellow);
-  border: 1px solid var(--border-dark);
-  border-radius: 3px;
-  padding: 0 4px;
-}
-
-.club-next {
-  font-size: 0.7rem;
+.league-tag {
+  font-size: 0.6rem;
   font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--ikea-blue);
+  color: #ffffff;
+  width: fit-content;
+}
+
+.rank-pill {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-dark);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.rank-num {
+  font-size: 0.78rem;
+  font-weight: 900;
   color: var(--ikea-blue);
 }
 
-.club-date {
-  font-size: 0.64rem;
-  font-weight: 700;
-  color: var(--text-muted);
+.club-next-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 5px 6px;
 }
 
-/* ===== モーダル ===== */
+.next-match-top {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 2px;
+}
+
+.next-opp {
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.match-cd-tag {
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--ikea-yellow);
+  color: #181818;
+  border: 1px solid #181818;
+  width: fit-content;
+}
+
+.next-kickoff {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--text-sub);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* モーダル */
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
   padding: 16px;
-}
-
-.modal.hidden {
-  display: none;
+  z-index: 100;
 }
 
 .modal-content {
   background: var(--card-bg);
-  border: 2px solid var(--border-dark);
+  border: 2.5px solid var(--border-dark);
   border-radius: 6px;
-  box-shadow: 4px 4px 0 var(--shadow-color);
+  box-shadow: 6px 6px 0px var(--shadow-color);
   width: 100%;
-  max-width: 400px;
-  padding: 14px 16px;
+  max-width: 430px;
+  padding: 22px;
 }
 
 .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
-}
-
-.modal-header h3 {
-  font-size: 0.95rem;
-  font-weight: 900;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  margin-bottom: 8px;
-}
-
-.form-group label {
-  font-size: 0.75rem;
-  font-weight: 800;
-}
-
-.form-group input,
-.form-group select {
-  padding: 6px 8px;
-  border: 1.5px solid var(--border-dark);
-  border-radius: 4px;
-  font-size: 0.85rem;
-  font-family: inherit;
-  background: #fff;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-light);
 }
 
 .form-row-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 10px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--border-dark);
+  border-radius: 4px;
+  font-size: 0.95rem;
+  background: var(--card-bg);
+  color: var(--text-main);
 }
 
 .modal-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.weather-loading {
-  grid-column: 1 / -1;
-  text-align: center;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  padding: 8px;
-}
-
-/* ===== Silkブラウザのスクロール＆明るさ・コントラスト安定化 ===== */
-:root {
-  color-scheme: light only;
-}
-
-html {
-  color-scheme: light only;
-  overflow-y: scroll !important;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
-}
-
-body {
-  background-color: #e6e4de !important;
-  color: #141414 !important;
-  overflow-x: clip !important;
-  overflow-y: visible !important;
-  touch-action: pan-y;
-}
-
-.card,
-.app-header {
-  background-color: #faf9f5 !important;
-  color: #141414 !important;
-}
-
-.app-container {
-  overflow: visible !important;
-  padding-bottom: 24px !important;
-}
+  gap: 10px;
+  margin-top: 20px;
 }
