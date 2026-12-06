@@ -951,3 +951,87 @@ body {
   gap: 10px;
   margin-top: 20px;
 }
+/* ===== Fire HD 8 横置き1画面フィット用（Silkブラウザ実効高さ対応） ===== */
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.app-container {
+  height: 100vh;
+  max-height: 100vh;
+  padding: 6px 12px 8px !important;
+  gap: 6px !important;
+  justify-content: space-between;
+}
+
+.app-header {
+  padding: 4px 10px !important;
+  min-height: unset !important;
+}
+
+.app-header h1 {
+  font-size: 1.05rem !important;
+}
+
+.card {
+  padding: 6px 10px !important;
+}
+
+.dashboard-grid {
+  gap: 6px !important;
+}
+
+/* 電車・株価・天気カードの縦幅をスリム化 */
+.train-slot {
+  padding: 4px 8px !important;
+}
+
+.stock-chart-wrap {
+  height: 32px !important;
+  margin: 2px 0 !important;
+}
+
+.weather-grid {
+  gap: 4px !important;
+}
+
+/* 中段：課題リストが伸びすぎて下を押し出さないように固定上限 */
+.main-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tasks-section {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tasks-header {
+  margin-bottom: 4px !important;
+}
+
+.tasks-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 110px !important;
+  gap: 5px !important;
+  overflow-y: auto !important;
+}
+
+/* 下段：サッカー枠の余白を詰めて下端まで綺麗に見せる */
+.football-section {
+  padding: 5px 10px !important;
+}
+
+.football-header {
+  margin-bottom: 4px !important;
+}
+
+.football-grid {
+  gap: 5px !important;
+}
