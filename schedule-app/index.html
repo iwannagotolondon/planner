@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>課題＆スケジュール管理</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0058a3">
+  <link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand-area">
+        <span class="ikea-oval-badge">PLANNER</span>
+        <h1>スケジュール＆課題管理</h1>
+      </div>
+      <div class="header-right">
+        <div id="header-clock" class="header-clock">--/--(-) --:--:--</div>
+        <div class="header-actions">
+          <button id="wakelock-btn" class="secondary-btn" title="タブレット常時表示用">スリープ防止: OFF</button>
+          <button id="open-modal-btn" class="primary-btn">＋ 課題を追加</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 上部ダッシュボード：御嶽山駅電車・保有株・東京天気 -->
+    <section class="dashboard-grid">
+      <!-- 御嶽山駅（五反田行き）カウントダウンカード（2本詳細表示） -->
+      <div class="card train-card">
+        <div class="train-card-top">
+          <span class="section-tag">TRANSIT</span>
+          <span id="train-dia-badge" class="dia-badge">平日ダイヤ</span>
+        </div>
+        <div class="train-route">御嶽山駅 ➔ 五反田行き <span class="walk-note">（3分以内除外）</span></div>
+        <div class="train-list">
+          <div id="train-slot-1" class="train-slot primary-train">
+            <div class="train-slot-left">
+              <span class="train-order">1本目</span>
+              <span class="train-dep" id="train-1-dep">--:-- 発</span>
+            </div>
+            <div class="train-cd" id="train-1-cd">計算中...</div>
+          </div>
+          <div id="train-slot-2" class="train-slot secondary-train">
+            <div class="train-slot-left">
+              <span class="train-order">2本目</span>
+              <span class="train-dep" id="train-2-dep">--:-- 発</span>
+            </div>
+            <div class="train-cd" id="train-2-cd">--分--秒</div>
+          </div>
+        </div>
+        <div class="following-trains" id="following-trains">3本目：--:-- 発</div>
+      </div>
+
+      <!-- 保有株カード：ソフトバンクG (9984) -->
+      <div class="card stock-card">
+        <div class="stock-card-top">
+          <span class="section-tag">PORTFOLIO</span>
+          <button id="refresh-stock-btn" class="mini-refresh-btn" title="株価を再取得">更新</button>
+        </div>
+        <div class="stock-name-row">
+          <span class="stock-name">ソフトバンクG <small>(9984)</small></span>
+          <span class="stock-qty">100株 / 取得 3,420円</span>
+        </div>
+        <div class="stock-price-row">
+          <div class="stock-current">
+            <span class="stock-label">現在値（最新終値）</span>
+            <span id="stock-current-price" class="stock-price-val">-- 円</span>
+          </div>
+          <div id="stock-pl-badge" class="stock-pl-badge neutral">
+            <span id="stock-pl-yen">-- 円</span>
+            <span id="stock-pl-pct">(--%)</span>
+          </div>
+        </div>
+        <!-- ミニチャート（縦軸・横軸付きSVG） -->
+        <div class="stock-chart-wrap">
+          <div class="chart-y-axis">
+            <span id="chart-max-val">----</span>
+            <span id="chart-min-val">----</span>
+          </div>
+          <div class="chart-plot-area">
+            <svg id="stock-sparkline" viewBox="0 0 220 42" preserveAspectRatio="none"></svg>
+            <div class="chart-x-axis">
+              <span id="chart-start-label">1M前</span>
+              <span>現在</span>
+            </div>
+          </div>
+        </div>
+        <div class="stock-footer">
+          <span>評価額：<strong id="stock-total-val">-- 円</strong></span>
+          <span id="stock-status" class="stock-status">最新データ取得中</span>
+        </div>
+      </div>
+
+      <!-- 東京の天気カード -->
+      <div class="card weather-card">
+        <div class="weather-header">
+          <span class="section-tag">WEATHER</span>
+          <span id="weather-status" class="weather-status">更新中...</span>
+        </div>
+        <div id="weather-grid" class="weather-grid">
+          <div class="weather-loading">天気データを取得しています...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 中部メイン：課題リスト -->
+    <main class="main-grid">
+      <section class="card tasks-section">
+        <div class="section-tag">TASKS</div>
+        <div class="tasks-header">
+          <h2 id="tasks-list-title">未完了の課題（期限順）</h2>
+          <label class="toggle-completed">
+            <input type="checkbox" id="show-completed-checkbox">
+            <span>完了済みも表示</span>
+          </label>
+        </div>
+        <div id="tasks-list" class="tasks-list"></div>
+      </section>
+    </main>
+
+    <!-- 下部セクション：推しクラブ 順位＆次戦トラッカー -->
+    <section class="card football-section">
+      <div class="football-header">
+        <div class="football-title-group">
+          <span class="section-tag">FOOTBALL</span>
+          <h2>MATCHDAY &amp; STANDINGS</h2>
+        </div>
+        <div class="football-actions">
+          <span id="football-status" class="football-status">更新待機中</span>
+          <button id="edit-football-btn" class="mini-refresh-btn" title="順位・次戦を手動編集">手動設定</button>
+          <button id="refresh-football-btn" class="mini-refresh-btn" title="最新データを再取得">更新</button>
+        </div>
+      </div>
+      <div id="football-grid" class="football-grid">
+        <div class="weather-loading">クラブデータを取得しています...</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 課題追加モーダル -->
+  <div id="task-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>新しい課題を追加</h3>
+        <button id="close-modal-btn" class="icon-btn">✕</button>
+      </div>
+      <form id="task-form">
+        <div class="form-group">
+          <label for="subject-input">科目名</label>
+          <input type="text" id="subject-input" placeholder="例：文化人類学" required>
+        </div>
+        <div class="form-group">
+          <label for="title-input">課題タイトル</label>
+          <input type="text" id="title-input" placeholder="例：フィールドワーク感想レポート" required>
+        </div>
+        <div class="form-group">
+          <label for="deadline-input">提出期限（日時）</label>
+          <input type="datetime-local" id="deadline-input" required>
+        </div>
+        <div class="form-group">
+          <label for="memo-input">メモ（任意）</label>
+          <input type="text" id="memo-input" placeholder="例：2,000字以内・PDF提出">
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancel-modal-btn" class="secondary-btn">キャンセル</button>
+          <button type="submit" class="primary-btn">保存する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- クラブ手動設定モーダル -->
+  <div id="football-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>クラブ順位・次戦 手動設定</h3>
+        <button id="close-football-modal-btn" class="icon-btn">✕</button>
+      </div>
+      <form id="football-form">
+        <div class="form-group">
+          <label for="fb-club-select">対象クラブ</label>
+          <select id="fb-club-select">
+            <option value="LIV">LIV (PL)</option>
+            <option value="CRY">CRY (PL)</option>
+            <option value="LEE">LEE (PL)</option>
+            <option value="AVL">AVL (PL)</option>
+            <option value="RSO">RSO (LAL)</option>
+            <option value="MON">MON (FL1)</option>
+            <option value="LIL">LIL (FL1)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fb-rank-input">現在順位</label>
+          <input type="number" id="fb-rank-input" min="1" max="24" placeholder="例：1">
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="fb-opp-input">次戦相手（3文字）</label>
+            <input type="text" id="fb-opp-input" maxlength="5" placeholder="例：ARS">
+          </div>
+          <div class="form-group">
+            <label for="fb-venue-select">H / A</label>
+            <select id="fb-venue-select">
+              <option value="H">HOME (H)</option>
+              <option value="A">AWAY (A)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="fb-kickoff-input">キックオフ日時（日本時間）</label>
+          <input type="datetime-local" id="fb-kickoff-input">
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancel-football-modal-btn" class="secondary-btn">キャンセル</button>
+          <button type="submit" class="primary-btn">反映する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

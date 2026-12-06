@@ -1,0 +1,16 @@
+{
+  "name": "スケジュール＆課題管理",
+  "short_name": "PLANNER",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#efeee9",
+  "theme_color": "#0058a3",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

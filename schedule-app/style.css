@@ -1,0 +1,953 @@
+:root {
+  --bg-color: #efeee9;
+  --dot-color: #d6d4cc;
+  --card-bg: #ffffff;
+  --sub-box-bg: #f7f6f2;
+  --text-main: #181818;
+  --text-sub: #525252;
+  --text-muted: #6b7280;
+  --border-dark: #181818;
+  --border-light: #e2e1dc;
+  --ikea-blue: #0058a3;
+  --ikea-blue-tint: #eaf3fb;
+  --ikea-yellow: #ffda1a;
+  --ikea-yellow-tint: #fffbe2;
+  --urgent-red: #d11a2a;
+  --urgent-red-bg: #fff2f3;
+  --profit-green: #15803d;
+  --profit-green-bg: #dcfce7;
+  --done-gray: #8a8a8a;
+  --shadow-color: #181818;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #121417;
+    --dot-color: #252930;
+    --card-bg: #1c1f24;
+    --sub-box-bg: #252930;
+    --text-main: #f3f4f6;
+    --text-sub: #a1a1aa;
+    --text-muted: #9ca3af;
+    --border-dark: #3f444e;
+    --border-light: #2e323b;
+    --ikea-blue: #1d70b8;
+    --ikea-blue-tint: #1e2d3d;
+    --ikea-yellow: #facc15;
+    --ikea-yellow-tint: #2d2916;
+    --urgent-red: #f87171;
+    --urgent-red-bg: #351c1e;
+    --profit-green: #4ade80;
+    --profit-green-bg: #143322;
+    --done-gray: #6b7280;
+    --shadow-color: #090a0c;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  background-color: var(--bg-color);
+  background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+  color: var(--text-main);
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ヘッダー */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--ikea-blue);
+  padding: 8px 14px;
+  border: 2px solid var(--border-dark);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0px var(--shadow-color);
+  gap: 10px;
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ikea-oval-badge {
+  background-color: var(--ikea-yellow);
+  color: #0058a3;
+  font-weight: 800;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  padding: 2px 11px;
+  border-radius: 999px;
+  border: 2px solid #181818;
+}
+
+.app-header h1 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-clock {
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 10px;
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 4px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 2px solid var(--border-dark);
+  border-radius: 6px;
+  padding: 10px 12px;
+  box-shadow: 3px 3px 0px var(--shadow-color);
+}
+
+.section-tag {
+  display: inline-block;
+  background: #181818;
+  color: var(--ikea-yellow);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-bottom: 5px;
+}
+
+/* 上部ダッシュボード（電車 ＋ 株価 ＋ 天気） */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr 1.65fr;
+  gap: 10px;
+}
+
+/* 電車カウントダウン */
+.train-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.dia-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: var(--ikea-blue-tint);
+  color: var(--ikea-blue);
+  border: 1.5px solid var(--ikea-blue);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.train-route {
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.walk-note {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+.train-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.train-slot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 4px;
+  padding: 5px 9px;
+  gap: 6px;
+}
+
+.train-slot.primary-train {
+  background: var(--ikea-yellow);
+  color: #181818;
+  border: 1.5px solid #181818;
+}
+
+.train-slot.primary-train.hurry {
+  background: var(--urgent-red);
+  color: #ffffff;
+}
+
+.train-slot.secondary-train {
+  background: var(--sub-box-bg);
+  color: var(--text-main);
+  border: 1.5px solid var(--border-dark);
+}
+
+.train-slot-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.train-order {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.primary-train.hurry .train-order {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.train-dep {
+  font-size: 0.9rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.secondary-train .train-dep {
+  font-size: 0.84rem;
+}
+
+.train-cd {
+  font-size: 0.92rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.secondary-train .train-cd {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ikea-blue);
+}
+
+.following-trains {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+/* 保有株カード */
+.stock-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stock-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mini-refresh-btn {
+  background: var(--sub-box-bg);
+  border: 1.5px solid var(--border-dark);
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  cursor: pointer;
+  color: var(--text-main);
+}
+
+.mini-refresh-btn:hover {
+  background: var(--ikea-yellow);
+  color: #181818;
+}
+
+.stock-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+  gap: 4px;
+}
+
+.stock-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.stock-name small {
+  font-size: 0.74rem;
+  color: var(--text-sub);
+}
+
+.stock-qty {
+  font-size: 0.68rem;
+  color: var(--text-sub);
+  font-weight: 600;
+}
+
+.stock-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--sub-box-bg);
+  border: 1.5px solid var(--border-light);
+  border-radius: 4px;
+  padding: 6px 9px;
+  margin-bottom: 6px;
+  gap: 6px;
+}
+
+.stock-current {
+  display: flex;
+  flex-direction: column;
+}
+
+.stock-label {
+  font-size: 0.65rem;
+  color: var(--text-sub);
+  font-weight: 600;
+}
+
+.stock-price-val {
+  font-size: 1.08rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.stock-pl-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  border: 1.5px solid var(--border-dark);
+}
+
+.stock-pl-badge.plus {
+  background: var(--profit-green-bg);
+  color: var(--profit-green);
+  border-color: var(--profit-green);
+}
+
+.stock-pl-badge.minus {
+  background: var(--urgent-red-bg);
+  color: var(--urgent-red);
+  border-color: var(--urgent-red);
+}
+
+.stock-pl-badge.neutral {
+  background: var(--card-bg);
+  color: var(--text-main);
+}
+
+#stock-pl-yen {
+  font-size: 0.86rem;
+}
+
+#stock-pl-pct {
+  font-size: 0.7rem;
+}
+
+/* 縦軸・横軸付きチャート */
+.stock-chart-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  height: 48px;
+  background: var(--sub-box-bg);
+  border: 1.5px solid var(--border-light);
+  border-radius: 4px;
+  padding: 2px 5px 2px;
+  margin-bottom: 5px;
+}
+
+.chart-y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--text-muted);
+  text-align: right;
+  min-width: 28px;
+}
+
+.chart-plot-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#stock-sparkline {
+  width: 100%;
+  flex: 1;
+  display: block;
+  border-left: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.chart-x-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--text-muted);
+  padding-top: 1px;
+}
+
+.stock-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74rem;
+  color: var(--text-sub);
+  padding-top: 3px;
+  border-top: 1px solid var(--border-light);
+}
+
+.stock-footer strong {
+  color: var(--text-main);
+  font-size: 0.82rem;
+}
+
+.stock-status {
+  font-size: 0.68rem;
+}
+
+/* 天気カード */
+.weather-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.weather-status {
+  font-size: 0.7rem;
+  color: var(--text-sub);
+}
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  flex: 1;
+  align-items: stretch;
+}
+
+.weather-loading {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  padding: 12px 0;
+}
+
+.weather-slot {
+  background: var(--sub-box-bg);
+  border: 1.5px solid var(--border-light);
+  border-radius: 4px;
+  padding: 5px 2px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.weather-slot.current-hour {
+  background: var(--ikea-yellow-tint);
+  border: 2px solid var(--ikea-blue);
+}
+
+.w-hour {
+  font-weight: 700;
+  font-size: 0.7rem;
+  margin-bottom: 1px;
+  white-space: nowrap;
+}
+
+.w-temp {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ikea-blue);
+  margin-bottom: 3px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.w-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.64rem;
+  color: var(--text-sub);
+  line-height: 1.25;
+}
+
+.w-metrics span strong {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+/* 中部メイングリッド */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* ボタン類 */
+.primary-btn {
+  background: var(--ikea-yellow);
+  color: #181818;
+  border: 2px solid #181818;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0px #181818;
+}
+
+.primary-btn:hover {
+  background: #ffe44d;
+}
+
+.secondary-btn {
+  background: var(--card-bg);
+  color: var(--text-main);
+  border: 2px solid var(--border-dark);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.secondary-btn.active {
+  background: var(--ikea-yellow);
+  color: #181818;
+  border-color: #181818;
+}
+
+.icon-btn {
+  background: var(--card-bg);
+  border: 2px solid var(--border-dark);
+  border-radius: 4px;
+  padding: 3px 9px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text-main);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 課題リスト */
+.tasks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--border-light);
+  gap: 8px;
+}
+
+.tasks-header h2 {
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.toggle-completed {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-sub);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.tasks-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.empty-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-sub);
+  padding: 12px 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--border-dark);
+  border-left: 7px solid var(--ikea-blue);
+  border-radius: 5px;
+  background: var(--card-bg);
+}
+
+.task-item.warning {
+  border-left-color: var(--ikea-yellow);
+  background-color: var(--ikea-yellow-tint);
+}
+
+.task-item.urgent {
+  border-color: var(--urgent-red);
+  border-left-width: 7px;
+  background-color: var(--urgent-red-bg);
+}
+
+.task-item.completed {
+  opacity: 0.55;
+  border-color: var(--border-light);
+  border-left-color: var(--done-gray);
+}
+
+.task-checkbox {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: var(--ikea-blue);
+}
+
+.task-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.subject-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--ikea-blue);
+  color: #ffffff;
+  padding: 1px 7px;
+  border-radius: 3px;
+}
+
+.countdown-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--ikea-yellow);
+  color: #181818;
+  padding: 1px 7px;
+  border: 1px solid #181818;
+  border-radius: 3px;
+}
+
+.task-item.urgent .countdown-badge {
+  background: var(--urgent-red);
+  color: #ffffff;
+}
+
+.task-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: var(--done-gray);
+}
+
+.task-meta {
+  font-size: 0.72rem;
+  color: var(--text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.delete-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  color: var(--text-sub);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.delete-btn:hover {
+  border-color: var(--urgent-red);
+  color: var(--urgent-red);
+}
+
+/* 下部フットボール（推しクラブ順位＆次戦） */
+.football-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--border-light);
+  gap: 8px;
+}
+
+.football-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.football-title-group .section-tag {
+  margin-bottom: 0;
+}
+
+.football-title-group h2 {
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.football-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.football-status {
+  font-size: 0.7rem;
+  color: var(--text-sub);
+}
+
+.football-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.club-card {
+  background: var(--sub-box-bg);
+  border: 1.5px solid var(--border-dark);
+  border-radius: 5px;
+  padding: 7px 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+}
+
+.club-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3px;
+}
+
+.club-id-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.club-code {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.league-tag {
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--ikea-blue);
+  color: #ffffff;
+  width: fit-content;
+}
+
+.rank-pill {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-dark);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.rank-num {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--ikea-blue);
+}
+
+.club-next-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 5px 6px;
+}
+
+.next-match-top {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 2px;
+}
+
+.next-opp {
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.match-cd-tag {
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--ikea-yellow);
+  color: #181818;
+  border: 1px solid #181818;
+  width: fit-content;
+}
+
+.next-kickoff {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--text-sub);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* モーダル */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-content {
+  background: var(--card-bg);
+  border: 2.5px solid var(--border-dark);
+  border-radius: 6px;
+  box-shadow: 6px 6px 0px var(--shadow-color);
+  width: 100%;
+  max-width: 430px;
+  padding: 22px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-light);
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--border-dark);
+  border-radius: 4px;
+  font-size: 0.95rem;
+  background: var(--card-bg);
+  color: var(--text-main);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
