@@ -951,6 +951,7 @@ body {
   gap: 10px;
   margin-top: 20px;
 }
+
 /* ===== Fire HD 8 横置き1画面フィット用（Silkブラウザ実効高さ対応） ===== */
 html, body {
   height: 100%;
