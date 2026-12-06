@@ -775,20 +775,34 @@ button:active {
   padding: 8px;
 }
 
-/* ===== Silkブラウザのタッチスクロールを確実に有効化 ===== */
+/* ===== Silkブラウザのスクロール＆明るさ・コントラスト安定化 ===== */
+:root {
+  color-scheme: light only;
+}
+
 html {
+  color-scheme: light only;
   overflow-y: scroll !important;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
 }
 
 body {
+  background-color: #e6e4de !important;
+  color: #141414 !important;
   overflow-x: clip !important;
   overflow-y: visible !important;
   touch-action: pan-y;
 }
 
+.card,
+.app-header {
+  background-color: #faf9f5 !important;
+  color: #141414 !important;
+}
+
 .app-container {
   overflow: visible !important;
   padding-bottom: 24px !important;
+}
 }
